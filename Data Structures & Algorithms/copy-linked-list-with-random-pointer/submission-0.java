@@ -1,0 +1,70 @@
+/*
+// Definition for a Node.
+class Node {
+    int val;
+    Node next;
+    Node random;
+
+    public Node(int val) {
+        this.val = val;
+        this.next = null;
+        this.random = null;
+    }
+}
+*/
+
+
+class Solution {
+    public Node copyRandomList(Node head) {
+
+        if (head == null) {
+            return null;
+        }
+
+        Node curr = head;
+
+        // Step 1: Create copied nodes and insert them
+        // immediately after original nodes
+        while (curr != null) {
+            Node currNext = curr.next;
+
+            Node copy = new Node(curr.val);
+            curr.next = copy;
+            copy.next = currNext;
+
+            curr = currNext;
+        }
+
+        // Step 2: Deep copy of random pointers
+        curr = head;
+
+        while (curr != null) {
+
+            if (curr.random == null) {
+                curr.next.random = null;
+            } else {
+                curr.next.random = curr.random.next;
+            }
+
+            curr = curr.next.next;
+        }
+
+        // Step 3: Separate copied list and restore original list
+        Node newHead = head.next;
+        Node newCurr = newHead;
+        curr = head;
+
+        while (curr != null && newCurr != null) {
+
+            curr.next = curr.next != null ? curr.next.next : null;
+
+            newCurr.next = newCurr.next != null
+                    ? newCurr.next.next : null;
+
+            curr = curr.next;
+            newCurr = newCurr.next;
+        }
+
+        return newHead;
+    }
+}
